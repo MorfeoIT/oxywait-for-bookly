@@ -1,0 +1,207 @@
+# OxyWait – Waiting List for Bookly — translation template.
+# Copyright (C) 2026 Oxysoft di Buriani Manolo
+# This file is distributed under the same licence as the plugin.
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: OxyWait – Waiting List for Bookly 1.0.0\n"
+"Report-Msgid-Bugs-To: https://oxywp.com/contact.html\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Domain: oxywait-for-bookly\n"
+
+msgid "New waiting list request"
+msgstr ""
+
+msgid "No suitable date available? Join the waiting list and we will get back to you as soon as a slot that works for you comes up."
+msgstr ""
+
+msgid "Cannot find a suitable date? Join the waiting list"
+msgstr ""
+
+msgid "Back"
+msgstr ""
+
+msgid "Your session has expired. Please reload the page."
+msgstr ""
+
+msgid "Thank you. You are on the waiting list and we will be in touch."
+msgstr ""
+
+msgid "Thank you. You are on the waiting list and we will be in touch as soon as a slot comes up."
+msgstr ""
+
+msgid "Please fill in every required field."
+msgstr ""
+
+msgid "The request could not be saved. Please try again."
+msgstr ""
+
+msgid "Hello %s,"
+msgstr ""
+
+msgid "Somebody has asked to be put on the waiting list for you."
+msgstr ""
+
+msgid "Customer"
+msgstr ""
+
+msgid "Phone"
+msgstr ""
+
+msgid "Category"
+msgstr ""
+
+msgid "Service"
+msgstr ""
+
+msgid "Staff member"
+msgstr ""
+
+msgid "Notes"
+msgstr ""
+
+msgid "Received"
+msgstr ""
+
+msgid "— Select —"
+msgstr ""
+
+msgid "Loading…"
+msgstr ""
+
+msgid "Something went wrong. Please try again."
+msgstr ""
+
+msgid "No time is available for the selected criteria."
+msgstr ""
+
+msgid "— Pick a category first —"
+msgstr ""
+
+msgid "— Pick a service first —"
+msgstr ""
+
+msgid "First name"
+msgstr ""
+
+msgid "Last name"
+msgstr ""
+
+msgid "Notes (optional)"
+msgstr ""
+
+msgid "For example: which days or times would suit you"
+msgstr ""
+
+msgid "Leave this field empty"
+msgstr ""
+
+msgid "Add me to the waiting list"
+msgstr ""
+
+msgid "OxyWait cannot find Bookly on this site, so the waiting list is not available. Only administrators see this message."
+msgstr ""
+
+msgid "Waiting List"
+msgstr ""
+
+msgid "Settings"
+msgstr ""
+
+msgid "All"
+msgstr ""
+
+msgid "To contact"
+msgstr ""
+
+msgid "Contacted"
+msgstr ""
+
+msgid "Date"
+msgstr ""
+
+msgid "Staff"
+msgstr ""
+
+msgid "Status"
+msgstr ""
+
+msgid "Actions"
+msgstr ""
+
+msgid "Nobody is waiting."
+msgstr ""
+
+msgid "Mark as to contact"
+msgstr ""
+
+msgid "Mark as contacted"
+msgstr ""
+
+msgid "Delete this request?"
+msgstr ""
+
+msgid "Delete"
+msgstr ""
+
+msgid "Waiting List Settings"
+msgstr ""
+
+msgid "Fallback email address"
+msgstr ""
+
+msgid "The notification goes to the staff member the visitor picked. This address is used ONLY when that person has no email address in Bookly. Several addresses, separated by commas."
+msgstr ""
+
+msgid "Email subject"
+msgstr ""
+
+msgid "How it appears inside Bookly"
+msgstr ""
+
+msgid "Only on the time step"
+msgstr ""
+
+msgid "When the page also contains a Bookly form, show the waiting list button only once Bookly has reached the date and time screen — not on the first step. On a page without Bookly the form is always visible."
+msgstr ""
+
+msgid "Button text"
+msgstr ""
+
+msgid "Shown under Bookly's \"Back\" button on the time step. Clicking it opens the form."
+msgstr ""
+
+msgid "Intro sentence"
+msgstr ""
+
+msgid "Shown above the form once the button has been clicked."
+msgstr ""
+
+msgid "Time slot CSS selector"
+msgstr ""
+
+msgid "Advanced. This is how OxyWait recognises Bookly's time slots: when they appear, the button appears. Change it only if the button never shows up on the time step — inspect one time slot and put its class here, several separated by commas."
+msgstr ""
+
+msgid "Bookly's \"Back\" button text"
+msgstr ""
+
+msgid "Advanced. The exact wording of Bookly's \"Back\" button, which is how OxyWait finds where to put its own button. Set it to match the language your Bookly form is in."
+msgstr ""
+
+msgid "How to use it"
+msgstr ""
+
+msgid "Put this shortcode on the page that holds your Bookly form:"
+msgstr ""
+
+msgid "With your own heading:"
+msgstr ""
+
+msgid "The email is sent with wp_mail(). If your site does not deliver email reliably, install an SMTP plugin — a waiting list request nobody receives is worse than no waiting list."
+msgstr ""
+
+msgid "You do not have permission to do that."
+msgstr ""

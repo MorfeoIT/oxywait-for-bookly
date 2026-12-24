@@ -1,0 +1,216 @@
+# Italian translation for OxyWait – Waiting List for Bookly.
+# Copyright (C) 2026 Oxysoft di Buriani Manolo
+# This file is distributed under the same licence as the plugin.
+#
+# Note on wording: the plugin was originally written in Italian for a medical
+# centre, and this translation keeps that wording where it existed — it is the
+# text real patients read for a year, not a fresh translation of the English.
+msgid ""
+msgstr ""
+"Project-Id-Version: OxyWait – Waiting List for Bookly 1.0.0\n"
+"Report-Msgid-Bugs-To: https://oxywp.com/contact.html\n"
+"POT-Creation-Date: 2026-08-12 00:00+0000\n"
+"PO-Revision-Date: 2026-08-12 00:00+0000\n"
+"Last-Translator: Oxysoft\n"
+"Language-Team: Italiano\n"
+"Language: it_IT\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Domain: oxywait-for-bookly\n"
+
+msgid "New waiting list request"
+msgstr "Nuova richiesta in lista di attesa"
+
+msgid "No suitable date available? Join the waiting list and we will get back to you as soon as a slot that works for you comes up."
+msgstr "Non hai trovato una data adatta alle tue esigenze: usa la lista di attesa, sarai ricontattato appena possibile per programmare una data a te più congeniale."
+
+msgid "Cannot find a suitable date? Join the waiting list"
+msgstr "Non trovi la data che cerchi? Iscriviti alla lista di attesa"
+
+msgid "Back"
+msgstr "Indietro"
+
+msgid "Your session has expired. Please reload the page."
+msgstr "Sessione scaduta, ricarica la pagina."
+
+msgid "Thank you. You are on the waiting list and we will be in touch."
+msgstr "Grazie! Ti abbiamo inserito nella lista di attesa e ti contatteremo."
+
+msgid "Thank you. You are on the waiting list and we will be in touch as soon as a slot comes up."
+msgstr "Grazie! Ti abbiamo inserito nella lista di attesa: ti contatteremo appena si libera un posto."
+
+msgid "Please fill in every required field."
+msgstr "Compila tutti i campi obbligatori."
+
+msgid "The request could not be saved. Please try again."
+msgstr "Impossibile salvare la richiesta. Riprova."
+
+msgid "Hello %s,"
+msgstr "Ciao %s,"
+
+msgid "Somebody has asked to be put on the waiting list for you."
+msgstr "È arrivata una nuova richiesta di iscrizione alla lista di attesa a tuo nome."
+
+msgid "Customer"
+msgstr "Cliente"
+
+msgid "Phone"
+msgstr "Telefono"
+
+msgid "Category"
+msgstr "Categoria"
+
+msgid "Service"
+msgstr "Servizio"
+
+msgid "Staff member"
+msgstr "Membro dello staff"
+
+msgid "Notes"
+msgstr "Note"
+
+msgid "Received"
+msgstr "Ricevuta il"
+
+msgid "— Select —"
+msgstr "— Seleziona —"
+
+msgid "Loading…"
+msgstr "Caricamento…"
+
+msgid "Something went wrong. Please try again."
+msgstr "Si è verificato un errore. Riprova."
+
+msgid "No time is available for the selected criteria."
+msgstr "Nessuna fascia oraria disponibile"
+
+msgid "— Pick a category first —"
+msgstr "— Seleziona prima la categoria —"
+
+msgid "— Pick a service first —"
+msgstr "— Seleziona prima il servizio —"
+
+msgid "First name"
+msgstr "Nome"
+
+msgid "Last name"
+msgstr "Cognome"
+
+msgid "Notes (optional)"
+msgstr "Note (facoltative)"
+
+msgid "For example: which days or times would suit you"
+msgstr "Es. preferenze di data e orario"
+
+msgid "Leave this field empty"
+msgstr "Lascia vuoto questo campo"
+
+msgid "Add me to the waiting list"
+msgstr "Iscrivimi alla lista di attesa"
+
+msgid "OxyWait cannot find Bookly on this site, so the waiting list is not available. Only administrators see this message."
+msgstr "OxyWait non trova Bookly su questo sito: la lista di attesa non è disponibile. Questo messaggio lo vedono solo gli amministratori."
+
+msgid "Waiting List"
+msgstr "Lista di Attesa"
+
+msgid "Settings"
+msgstr "Impostazioni"
+
+msgid "All"
+msgstr "Tutte"
+
+msgid "To contact"
+msgstr "Da contattare"
+
+msgid "Contacted"
+msgstr "Contattato"
+
+msgid "Date"
+msgstr "Data"
+
+msgid "Staff"
+msgstr "Staff"
+
+msgid "Status"
+msgstr "Stato"
+
+msgid "Actions"
+msgstr "Azioni"
+
+msgid "Nobody is waiting."
+msgstr "Nessuna richiesta presente."
+
+msgid "Mark as to contact"
+msgstr "Segna da contattare"
+
+msgid "Mark as contacted"
+msgstr "Segna contattato"
+
+msgid "Delete this request?"
+msgstr "Eliminare questa richiesta?"
+
+msgid "Delete"
+msgstr "Elimina"
+
+msgid "Waiting List Settings"
+msgstr "Impostazioni Lista di Attesa"
+
+msgid "Fallback email address"
+msgstr "Email di riserva"
+
+msgid "The notification goes to the staff member the visitor picked. This address is used ONLY when that person has no email address in Bookly. Several addresses, separated by commas."
+msgstr "La notifica viene inviata al membro dello staff selezionato. Questo indirizzo viene usato SOLO come riserva, quando il membro dello staff non ha un'email impostata in Bookly. Più indirizzi separati da virgola."
+
+msgid "Email subject"
+msgstr "Oggetto email"
+
+msgid "How it appears inside Bookly"
+msgstr "Comparsa nel form di Bookly"
+
+msgid "Only on the time step"
+msgstr "Mostra solo nello step orari"
+
+msgid "When the page also contains a Bookly form, show the waiting list button only once Bookly has reached the date and time screen — not on the first step. On a page without Bookly the form is always visible."
+msgstr "Se nella pagina è presente un form Bookly, mostra il pulsante della lista di attesa SOLO quando Bookly è arrivato alla schermata di selezione data e ora, non nel primo step. Su una pagina senza Bookly il form resta sempre visibile."
+
+msgid "Button text"
+msgstr "Testo del pulsante"
+
+msgid "Shown under Bookly's \"Back\" button on the time step. Clicking it opens the form."
+msgstr "Mostrato sotto il bottone «Indietro» di Bookly nello step orari. Al clic apre il form."
+
+msgid "Intro sentence"
+msgstr "Testo di richiamo"
+
+msgid "Shown above the form once the button has been clicked."
+msgstr "Frase mostrata sopra il form, dopo aver premuto il pulsante."
+
+msgid "Time slot CSS selector"
+msgstr "Selettore CSS fasce orarie"
+
+msgid "Advanced. This is how OxyWait recognises Bookly's time slots: when they appear, the button appears. Change it only if the button never shows up on the time step — inspect one time slot and put its class here, several separated by commas."
+msgstr "Avanzato. È così che OxyWait riconosce le fasce orarie di Bookly: quando compaiono, compare il pulsante. Cambialo solo se il pulsante non si mostra nello step orari: ispeziona una fascia oraria e inserisci qui la sua classe, più selettori separati da virgola."
+
+msgid "Bookly's \"Back\" button text"
+msgstr "Etichetta del bottone «Indietro» di Bookly"
+
+msgid "Advanced. The exact wording of Bookly's \"Back\" button, which is how OxyWait finds where to put its own button. Set it to match the language your Bookly form is in."
+msgstr "Avanzato. Il testo esatto del bottone «Indietro» di Bookly: serve a OxyWait per capire dove mettere il proprio pulsante. Adegualo alla lingua in cui è il tuo form Bookly."
+
+msgid "How to use it"
+msgstr "Come si usa"
+
+msgid "Put this shortcode on the page that holds your Bookly form:"
+msgstr "Inserisci questo shortcode nella pagina che contiene il form di Bookly:"
+
+msgid "With your own heading:"
+msgstr "Con un titolo tuo:"
+
+msgid "The email is sent with wp_mail(). If your site does not deliver email reliably, install an SMTP plugin — a waiting list request nobody receives is worse than no waiting list."
+msgstr "L'email viene inviata con wp_mail(). Se il sito non recapita le email in modo affidabile, installa un plugin SMTP: una richiesta di lista di attesa che non arriva a nessuno è peggio di non avere la lista di attesa."
+
+msgid "You do not have permission to do that."
+msgstr "Permessi insufficienti."

@@ -1,0 +1,113 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+# QUESTO PLUGIN NON HA PROVE, e questa CI non finge che ne abbia.
+#
+# Non c'e' una composer.json, non c'e' PHPUnit, non c'e' un dominio separabile
+# da WordPress: e' un modulo che si aggancia a Bookly, legge quello che Bookly
+# ha in pagina e manda un'email. Una CI che dicesse «tutto verde» darebbe una
+# sicurezza che nessuno ha comprato.
+#
+# Fa il minimo che serve davvero, ed e' il minimo che il 16/08/2026 su
+# OxyProfit ha trovato un errore fatale in un plugin che girava da mesi:
+# controllare che ogni file si compili su OGNI versione di PHP dichiarata.
+# Qui l'intestazione dichiara 7.4, che e' la piu' vecchia della famiglia, e
+# quindi la piu' facile da rompere senza accorgersene scrivendo su PHP 8.
+
+jobs:
+  syntax:
+    name: Ogni file si compila, PHP ${{ matrix.php }}
+    runs-on: ubuntu-latest
+
+    strategy:
+      fail-fast: false
+      matrix:
+        # 7.4 perche' e' quello che l'intestazione promette, 8.4 perche' e'
+        # quello su cui il plugin gira davvero a casa della gente.
+        php: ['7.4', '8.0', '8.1', '8.2', '8.3', '8.4']
+
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          coverage: none
+
+      - name: php -l su ogni file
+        run: find . -name '*.php' -print0 | xargs -0 -n1 php -l > /dev/null
+
+  header:
+    name: L'intestazione dice la verita'
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v5
+
+      # Le tre versioni devono coincidere: quella dell'intestazione e' quella
+      # che WordPress mostra, quella del readme e' quella che wordpress.org
+      # pubblica. Due numeri diversi sono un aggiornamento che non parte.
+      - name: La versione e' la stessa nell'intestazione e nel readme
+        run: |
+          PLUGIN=$(grep -m1 '^ \* Version:' oxywait-for-bookly.php \
+            | sed 's/.*Version: *//' | tr -d ' \r')
+          README=$(grep -m1 '^Stable tag:' readme.txt \
+            | sed 's/.*Stable tag: *//' | tr -d ' \r')
+
+          echo "intestazione: ${PLUGIN}"
+          echo "readme:       ${README}"
+
+          if [ -z "$PLUGIN" ] || [ "$PLUGIN" != "$README" ]; then
+            echo "le due versioni non coincidono" >&2
+            exit 1
+          fi
+
+  package:
+    name: Il pacchetto distribuibile
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Contiene quello che deve, e niente di nascosto
+        run: |
+          git archive --format=tar --prefix=oxywait-for-bookly/ HEAD \
+            | tar -x -C "${RUNNER_TEMP}"
+
+          cd "${RUNNER_TEMP}/oxywait-for-bookly"
+
+          for f in oxywait-for-bookly.php readme.txt uninstall.php includes; do
+            if [ ! -e "$f" ]; then
+              echo "manca dal pacchetto: $f" >&2
+              exit 1
+            fi
+          done
+
+          for f in README.md .github; do
+            if [ -e "$f" ]; then
+              echo "non doveva uscire di casa: $f" >&2
+              exit 1
+            fi
+          done
+
+          NASCOSTI=$(find . -name '.*' -not -name '.' -not -name '..' | head -5)
+
+          if [ -n "$NASCOSTI" ]; then
+            echo "file nascosti nel pacchetto:" >&2
+            echo "$NASCOSTI" >&2
+            exit 1
+          fi
+
+          echo "il pacchetto e' a posto"

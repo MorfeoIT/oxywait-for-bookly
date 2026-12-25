@@ -7,6 +7,10 @@ Free, with no paid edition. Part of the [OxyWP](https://oxywp.com/) plugin famil
 the product page is
 [oxywp.com/plugins/oxywait-for-bookly](https://oxywp.com/plugins/oxywait-for-bookly/).
 
+![The requests in the dashboard, with who is still to be contacted](.github/requests.png)
+
+Installable zip: [Releases](https://github.com/MorfeoIT/oxywait-for-bookly/releases/latest). WordPress 6.0+, Bookly, PHP 7.4+.
+
 ## Identity
 
 Everything is prefixed, and the prefix is the same everywhere:

@@ -78,19 +78,22 @@ vero 'echo "$r" | grep -q "^200.*\"success\":true"' "campo trappola riempito: ri
 vero '[ "$(righe)" = 0 ] && [ "$(lettere)" = 0 ]' "e fin qui niente salvato, nessuna email"
 
 echo "-- Una richiesta vera"
-r=$(valida "Anna <b>O'Brien</b>" 'Verdi "x"' '<script>alert(1)</script>mattina')
+# Niente <script> qui: il filtro del server di prova (ModSecurity) respinge la
+# richiesta con un 403 prima che WordPress la veda, e la prova direbbe del
+# filtro, non del plugin. I tag innocui passano e bastano a vedere la pulizia.
+r=$(valida "Anna <b>O'Brien</b>" 'Verdi "x"' '<b>mattina</b> <u>presto</u>')
 vero 'echo "$r" | grep -q "^200.*\"success\":true"' "accettata"
 vero '[ "$(righe)" = 1 ]' "salvata"
 vero '[ "$(lettere)" = 1 ] && grep -q "staff@test.44123.it" "$POSTA"' "una email, alla persona dello staff scelta"
 vero 'grep -q "Prima visita" "$POSTA" && grep -q "Operatore di prova" "$POSTA"' "con servizio e persona presi da Bookly, non dal browser"
-vero '! wpq db query "SELECT CONCAT(first_name,last_name,notes) FROM wp_oxywait_entries" --skip-column-names | grep -qi "<script\|<b>"' "niente HTML nella riga salvata"
+vero '! wpq db query "SELECT CONCAT(first_name,last_name,notes) FROM wp_oxywait_entries" --skip-column-names | grep -qi "<b>\|<u>"' "niente HTML nella riga salvata"
 
 echo "-- La bacheca"
 wpq eval 'wp_set_current_user( 1 ); $s = time() + 600; foreach ( array( array( SECURE_AUTH_COOKIE, "secure_auth" ), array( LOGGED_IN_COOKIE, "logged_in" ) ) as $c ) { echo $c[0] . "=" . wp_generate_auth_cookie( 1, $s, $c[1], WP_Session_Tokens::get_instance( 1 )->create( $s ) ) . "; "; }' > "$D/biscotti"
 
 curl -s -u "$B" -b "$(cat "$D/biscotti")" "$U/wp-admin/admin.php?page=oxywait-list" > "$D/bacheca.html"
 vero 'grep -q "0521000000" "$D/bacheca.html"' "l'elenco mostra la richiesta"
-vero '! grep -qi "<script>alert(1)" "$D/bacheca.html"' "senza eseguire quello che il visitatore ha scritto"
+vero '! grep -qi "<b>mattina\|<u>presto\|<b>O" "$D/bacheca.html"' "senza l'HTML che il visitatore ha scritto"
 vero 'grep -q "O&#039;Brien\|O&#8217;Brien\|O&#39;Brien" "$D/bacheca.html"' "apostrofi e virgolette escono come testo"
 anon=$(curl -s -u "$B" -o /dev/null -w '%{http_code}' "$U/wp-admin/admin.php?page=oxywait-list")
 vero '[ "$anon" = 302 ]' "senza accesso la bacheca non si apre ($anon)"

@@ -50,3 +50,9 @@ $wpdb->query(
 		$wpdb->esc_like( '_transient_timeout_oxywait_rl_' ) . '%'
 	)
 );
+
+/*
+ * What the update check remembers of the product site's last answer. It
+ * expires by itself; it is removed here so that nothing of the plugin is left.
+ */
+delete_transient( 'oxywait_self_update' );

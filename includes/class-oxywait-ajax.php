@@ -41,6 +41,47 @@ class OxyWait_Ajax {
 	}
 
 	/**
+	 * Whether this address may still leave a request, counting this one.
+	 *
+	 * The address itself is never stored: the counter lives under a salted hash
+	 * of it, and for ten minutes.
+	 *
+	 * @return bool
+	 */
+	private function within_limit() {
+		/**
+		 * Filters how many requests one address may leave in ten minutes.
+		 *
+		 * A site behind a proxy that hides its visitors sees them all coming
+		 * from one address, and may want a higher number.
+		 *
+		 * @param int $limit Requests per ten minutes. 0 switches the ceiling off.
+		 */
+		$limit = (int) apply_filters( 'oxywait_submit_limit', 10 );
+
+		if ( $limit <= 0 ) {
+			return true;
+		}
+
+		$address = isset( $_SERVER['REMOTE_ADDR'] ) ? sanitize_text_field( wp_unslash( $_SERVER['REMOTE_ADDR'] ) ) : '';
+
+		if ( '' === $address ) {
+			return true;
+		}
+
+		$key   = 'oxywait_rl_' . md5( wp_salt( 'nonce' ) . $address );
+		$count = (int) get_transient( $key );
+
+		if ( $count >= $limit ) {
+			return false;
+		}
+
+		set_transient( $key, $count + 1, 10 * MINUTE_IN_SECONDS );
+
+		return true;
+	}
+
+	/**
 	 * The services of one category.
 	 */
 	public function get_services() {
@@ -109,6 +150,20 @@ class OxyWait_Ajax {
 			wp_send_json_error(
 				array( 'message' => __( 'Please fill in every required field.', 'oxywait-for-bookly' ) ),
 				400
+			);
+		}
+
+		/*
+		 * A ceiling on how many requests one address may leave in ten minutes.
+		 * The form is open to anybody and every stored request is an email to a
+		 * member of staff: without a ceiling, one script fills an inbox. Counted
+		 * after the checks above, so a visitor who missed a field has not used
+		 * up a turn.
+		 */
+		if ( ! $this->within_limit() ) {
+			wp_send_json_error(
+				array( 'message' => __( 'Too many requests have arrived from this connection. Please try again in a few minutes.', 'oxywait-for-bookly' ) ),
+				429
 			);
 		}
 

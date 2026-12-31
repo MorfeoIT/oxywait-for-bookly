@@ -2,8 +2,9 @@
 /**
  * Plugin Name: OxyWait – Waiting List for Bookly
  * Plugin URI:  https://oxywp.com/plugins/oxywait-for-bookly/
+ * Update URI:  https://oxywp.com/plugins/oxywait-for-bookly/
  * Description: A waiting list for the customers who cannot find a free slot. When Bookly shows no suitable time, a button offers the waiting list: category, service and staff member are read from Bookly, the request is stored and emailed to the staff member who was picked.
- * Version:     1.0.0
+ * Version:     1.0.1
  * Author:      Oxysoft
  * Author URI:  https://oxywp.com/
  * License:     GPL-2.0-or-later
@@ -24,7 +25,17 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit; // No direct access.
 }
 
-define( 'OXYWAIT_VERSION', '1.0.0' );
+// Updates come from the product site, because this plugin is not in the
+// WordPress.org directory. The file is left out of a build made for the
+// directory, where updating from anywhere else is not allowed. It is loaded
+// before everything else and whatever the requirements below say: a site
+// this version cannot run on is exactly the one that needs the next.
+if ( is_readable( __DIR__ . '/self-update.php' ) ) {
+	require_once __DIR__ . '/self-update.php';
+	\OxyWait\SelfUpdate\register();
+}
+
+define( 'OXYWAIT_VERSION', '1.0.1' );
 define( 'OXYWAIT_FILE', __FILE__ );
 define( 'OXYWAIT_DIR', plugin_dir_path( __FILE__ ) );
 define( 'OXYWAIT_URL', plugin_dir_url( __FILE__ ) );

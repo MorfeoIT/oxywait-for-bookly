@@ -88,7 +88,7 @@ jobs:
 
           cd "${RUNNER_TEMP}/oxywait-for-bookly"
 
-          for f in oxywait-for-bookly.php readme.txt uninstall.php includes; do
+          for f in oxywait-for-bookly.php self-update.php readme.txt uninstall.php includes; do
             if [ ! -e "$f" ]; then
               echo "manca dal pacchetto: $f" >&2
               exit 1

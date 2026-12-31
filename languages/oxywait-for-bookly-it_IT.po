@@ -214,3 +214,15 @@ msgstr "L'email viene inviata con wp_mail(). Se il sito non recapita le email in
 
 msgid "You do not have permission to do that."
 msgstr "Permessi insufficienti."
+
+#: includes/class-oxywait-ajax.php
+msgid "Too many requests have arrived from this connection. Please try again in a few minutes."
+msgstr "Da questa connessione sono arrivate troppe richieste. Riprova tra qualche minuto."
+
+#: self-update.php
+msgid "The update could not be checked against the published checksum, so it was not installed. Try again later."
+msgstr "Non è stato possibile confrontare l’aggiornamento con l’impronta pubblicata, quindi non è stato installato. Riprova più tardi."
+
+#: self-update.php
+msgid "The update package does not match its published checksum, so it was not installed. Try again later; if it happens again, download the plugin from oxywp.com."
+msgstr "Il pacchetto dell’aggiornamento non corrisponde all’impronta pubblicata, quindi non è stato installato. Riprova più tardi; se succede ancora, scarica il plugin da oxywp.com."

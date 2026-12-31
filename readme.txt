@@ -2,9 +2,9 @@
 Contributors: oxysoft
 Tags: bookly, waiting list, waitlist, appointments, booking
 Requires at least: 6.0
-Tested up to: 7.0
+Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.0.0
+Stable tag: 1.0.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -29,7 +29,7 @@ Not to a shared inbox nobody owns. It goes to the staff member the customer chos
 = What it does not do =
 
 * It never writes into Bookly. It reads categories, services and staff, and that is all. Installing it on a site that is already taking real appointments changes nothing about the bookings you have.
-* It sends nothing anywhere. No telemetry, no external calls: the requests are rows in your own database.
+* It sends your data nowhere. No telemetry: the requests are rows in your own database. The one request the plugin makes is to oxywp.com, to ask whether a newer version exists ("External services" below says what is asked and how to switch it off).
 * It does not schedule anything by itself. OxyWait collects the people who are waiting and tells the right person about them — deciding who gets the slot that just opened stays with a human being.
 
 = Where it came from =
@@ -92,7 +92,22 @@ Deleting it from the Plugins screen drops the table and every request in it, per
 3. The requests in the dashboard, with who is still to be contacted.
 4. The settings screen.
 
+== External services ==
+
+This plugin is not in the WordPress.org directory, so it asks the site it is distributed from, oxywp.com, whether a newer version exists.
+
+* What is requested: one small file, https://oxywp.com/downloads/oxywait-for-bookly.json, when WordPress checks for updates (about twice a day) and when you open the Updates screen. When you choose to update, the new package is downloaded from the same site and compared with its published checksum before it is installed.
+* What is sent: the plugin's name and version, in the User-Agent of the request. Nothing about your site: no address, no email, no usage data. As with any request, the server sees the IP address it comes from.
+* How to switch it off: add `define( 'OXYWP_DISABLE_UPDATE_CHECKS', true );` to wp-config.php. The plugin then asks nothing at all, and new versions are installed by hand.
+
+oxywp.com is run by Oxysoft. Privacy policy: https://oxywp.com/privacy.html
+
 == Changelog ==
+
+= 1.0.1 =
+* Updates arrive on their own. This plugin is not in the WordPress.org directory, so until now a site was never told that a new version existed: from this one on WordPress shows it on the Plugins screen like any other update, and the package is checked against its published checksum before it is installed. "External services" below says exactly what is asked and how to switch it off.
+* The public form accepts at most ten requests in ten minutes from the same address. The form is open to anybody and every request is an email to a member of staff; the number can be changed, or the ceiling switched off, with the `oxywait_submit_limit` filter. The address itself is never stored.
+* Tested with WordPress 7.2 and Bookly 29.3.
 
 = 1.0.0 =
 * First public release.

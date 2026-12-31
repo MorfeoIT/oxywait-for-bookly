@@ -4,7 +4,7 @@
 #, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: OxyWait – Waiting List for Bookly 1.0.0\n"
+"Project-Id-Version: OxyWait – Waiting List for Bookly 1.0.1\n"
 "Report-Msgid-Bugs-To: https://oxywp.com/contact.html\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -204,4 +204,16 @@ msgid "The email is sent with wp_mail(). If your site does not deliver email rel
 msgstr ""
 
 msgid "You do not have permission to do that."
+msgstr ""
+
+#: includes/class-oxywait-ajax.php
+msgid "Too many requests have arrived from this connection. Please try again in a few minutes."
+msgstr ""
+
+#: self-update.php
+msgid "The update could not be checked against the published checksum, so it was not installed. Try again later."
+msgstr ""
+
+#: self-update.php
+msgid "The update package does not match its published checksum, so it was not installed. Try again later; if it happens again, download the plugin from oxywp.com."
 msgstr ""

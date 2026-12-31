@@ -26,6 +26,13 @@
 
 	var slotSelector = cfg.selector || '.bookly-slot, .bookly-slots, .bookly-columnizer, .bookly-column';
 	var noSlotsText  = ( cfg.no_slots || '' ).trim();
+
+	/*
+	 * What Bookly draws in place of the slots when a day has nothing free. The
+	 * class says so in every language; the sentence above is kept for a Bookly
+	 * that names the box differently.
+	 */
+	var NO_SLOTS_BOX = '.bookly-not-time-screen';
 	var backLabel    = ( cfg.back_label || 'Back' ).trim().toLowerCase();
 	var buttonLabel  = cfg.button_label || 'Join the waiting list';
 
@@ -56,7 +63,7 @@
 		for ( var i = 0; i < forms.length; i++ ) {
 			var form = forms[ i ];
 
-			if ( form.querySelector( slotSelector ) ) {
+			if ( form.querySelector( slotSelector ) || form.querySelector( NO_SLOTS_BOX ) ) {
 				return true;
 			}
 

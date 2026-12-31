@@ -74,7 +74,7 @@ msgstr ""
 msgid "Something went wrong. Please try again."
 msgstr ""
 
-msgid "No time is available for the selected criteria."
+msgid "No time is available for selected criteria."
 msgstr ""
 
 msgid "— Pick a category first —"

@@ -107,6 +107,7 @@ oxywp.com is run by Oxysoft. Privacy policy: https://oxywp.com/privacy.html
 = 1.0.1 =
 * Updates arrive on their own. This plugin is not in the WordPress.org directory, so until now a site was never told that a new version existed: from this one on WordPress shows it on the Plugins screen like any other update, and the package is checked against its published checksum before it is installed. "External services" below says exactly what is asked and how to switch it off.
 * The public form accepts at most ten requests in ten minutes from the same address. The form is open to anybody and every request is an email to a member of staff; the number can be changed, or the ceiling switched off, with the `oxywait_submit_limit` filter. The address itself is never stored.
+* When Bookly says that no time is available, the button now appears whatever the language of the site. That case was recognised by Bookly's sentence, which had to match word for word, and the English one did not; it is now recognised by the box Bookly draws.
 * Tested with WordPress 7.2 and Bookly 29.3.
 
 = 1.0.0 =

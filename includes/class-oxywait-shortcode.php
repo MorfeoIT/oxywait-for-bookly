@@ -61,8 +61,15 @@ class OxyWait_Shortcode {
 				 * Bookly prints this when a day has nothing free. It is the case
 				 * the waiting list exists for, so it counts as "we are on the
 				 * time step" even though there is not a single slot to find.
+				 *
+				 * The script recognises that case by the box Bookly draws
+				 * (.bookly-not-time-screen), which is the same in every
+				 * language. This sentence is the fallback, and it works only
+				 * if it is Bookly's own, word for word: the English is the one
+				 * in Bookly's template, and a translation has to say what
+				 * Bookly says on that site.
 				 */
-				'no_slots'     => __( 'No time is available for the selected criteria.', 'oxywait-for-bookly' ),
+				'no_slots'     => __( 'No time is available for selected criteria.', 'oxywait-for-bookly' ),
 				'back_label'   => oxywait_option( 'oxywait_back_label' ),
 				'button_label' => oxywait_option( 'oxywait_button_label' ),
 			)

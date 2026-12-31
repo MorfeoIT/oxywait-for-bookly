@@ -83,7 +83,7 @@ msgstr "Caricamento…"
 msgid "Something went wrong. Please try again."
 msgstr "Si è verificato un errore. Riprova."
 
-msgid "No time is available for the selected criteria."
+msgid "No time is available for selected criteria."
 msgstr "Nessuna fascia oraria disponibile"
 
 msgid "— Pick a category first —"

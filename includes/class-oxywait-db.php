@@ -69,6 +69,7 @@ class OxyWait_DB {
 	public static function insert( $data ) {
 		global $wpdb;
 
+		// phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery -- The plugin's own table, which no core API reaches: the name is the site prefix plus a constant, and every value is bound.
 		$ok = $wpdb->insert(
 			self::table_name(),
 			array(
@@ -87,6 +88,7 @@ class OxyWait_DB {
 			),
 			array( '%d', '%s', '%d', '%s', '%d', '%s', '%s', '%s', '%s', '%s', '%s', '%s' )
 		);
+		// phpcs:enable WordPress.DB.DirectDatabaseQuery.DirectQuery
 
 		return $ok ? (int) $wpdb->insert_id : false;
 	}
@@ -102,13 +104,14 @@ class OxyWait_DB {
 		$table = self::table_name();
 
 		if ( $status ) {
-			// phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- table name only.
+			// phpcs:disable WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- The plugin's own table, which no core API reaches: the name is the site prefix plus a constant, and every value is bound.
 			return $wpdb->get_results(
 				$wpdb->prepare( "SELECT * FROM {$table} WHERE status = %s ORDER BY created_at DESC", $status )
 			);
+			// phpcs:enable WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
 		}
 
-		// phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- table name only.
+		// phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- The plugin's own table, which no core API reaches: the name is the site prefix plus a constant, and every value is bound.
 		return $wpdb->get_results( "SELECT * FROM {$table} ORDER BY created_at DESC" );
 	}
 
@@ -121,6 +124,7 @@ class OxyWait_DB {
 	 */
 	public static function update_status( $id, $status ) {
 		global $wpdb;
+		// phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- The plugin's own table, which no core API reaches: the name is the site prefix plus a constant, and every value is bound.
 		return $wpdb->update(
 			self::table_name(),
 			array( 'status' => $status ),
@@ -128,6 +132,7 @@ class OxyWait_DB {
 			array( '%s' ),
 			array( '%d' )
 		);
+		// phpcs:enable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
 	}
 
 	/**
@@ -138,6 +143,7 @@ class OxyWait_DB {
 	 */
 	public static function delete( $id ) {
 		global $wpdb;
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- The plugin's own table, which no core API reaches: the name is the site prefix plus a constant, and every value is bound.
 		return $wpdb->delete( self::table_name(), array( 'id' => $id ), array( '%d' ) );
 	}
 }

@@ -49,7 +49,7 @@ class OxyWait_Bookly {
 		global $wpdb;
 		$table = $wpdb->prefix . 'bookly_categories';
 
-		// phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- table name only.
+		// phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter -- Bookly's own tables, read directly because Bookly has no API for them: the name is the site prefix plus a literal, and every id is bound with %d.
 		return $wpdb->get_results( "SELECT id, name FROM {$table} ORDER BY position ASC, name ASC" );
 	}
 
@@ -64,16 +64,17 @@ class OxyWait_Bookly {
 		$table = $wpdb->prefix . 'bookly_services';
 
 		if ( $category_id > 0 ) {
-			// phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- table name only.
+			// phpcs:disable WordPress.DB.PreparedSQL.InterpolatedNotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Bookly's own tables, read directly because Bookly has no API for them: the name is the site prefix plus a literal, and every id is bound with %d.
 			return $wpdb->get_results(
 				$wpdb->prepare(
 					"SELECT id, title FROM {$table} WHERE category_id = %d ORDER BY position ASC, title ASC",
 					$category_id
 				)
 			);
+			// phpcs:enable WordPress.DB.PreparedSQL.InterpolatedNotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
 		}
 
-		// phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- table name only.
+		// phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter -- Bookly's own tables, read directly because Bookly has no API for them: the name is the site prefix plus a literal, and every id is bound with %d.
 		return $wpdb->get_results( "SELECT id, title FROM {$table} ORDER BY position ASC, title ASC" );
 	}
 
@@ -89,7 +90,7 @@ class OxyWait_Bookly {
 		$staff_service = $wpdb->prefix . 'bookly_staff_services';
 
 		if ( $service_id > 0 ) {
-			// phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- table names only.
+			// phpcs:disable WordPress.DB.PreparedSQL.InterpolatedNotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Bookly's own tables, read directly because Bookly has no API for them: the name is the site prefix plus a literal, and every id is bound with %d.
 			return $wpdb->get_results(
 				$wpdb->prepare(
 					"SELECT s.id, s.full_name
@@ -100,9 +101,10 @@ class OxyWait_Bookly {
 					$service_id
 				)
 			);
+			// phpcs:enable WordPress.DB.PreparedSQL.InterpolatedNotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
 		}
 
-		// phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- table name only.
+		// phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter -- Bookly's own tables, read directly because Bookly has no API for them: the name is the site prefix plus a literal, and every id is bound with %d.
 		return $wpdb->get_results( "SELECT id, full_name FROM {$staff} ORDER BY position ASC, full_name ASC" );
 	}
 
@@ -116,7 +118,7 @@ class OxyWait_Bookly {
 		global $wpdb;
 		$table = $wpdb->prefix . 'bookly_categories';
 
-		// phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- table name only.
+		// phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Bookly's own tables, read directly because Bookly has no API for them: the name is the site prefix plus a literal, and every id is bound with %d.
 		return (string) $wpdb->get_var( $wpdb->prepare( "SELECT name FROM {$table} WHERE id = %d", $id ) );
 	}
 
@@ -130,7 +132,7 @@ class OxyWait_Bookly {
 		global $wpdb;
 		$table = $wpdb->prefix . 'bookly_services';
 
-		// phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- table name only.
+		// phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Bookly's own tables, read directly because Bookly has no API for them: the name is the site prefix plus a literal, and every id is bound with %d.
 		return (string) $wpdb->get_var( $wpdb->prepare( "SELECT title FROM {$table} WHERE id = %d", $id ) );
 	}
 
@@ -144,7 +146,7 @@ class OxyWait_Bookly {
 		global $wpdb;
 		$table = $wpdb->prefix . 'bookly_staff';
 
-		// phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- table name only.
+		// phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Bookly's own tables, read directly because Bookly has no API for them: the name is the site prefix plus a literal, and every id is bound with %d.
 		return (string) $wpdb->get_var( $wpdb->prepare( "SELECT full_name FROM {$table} WHERE id = %d", $id ) );
 	}
 
@@ -158,7 +160,7 @@ class OxyWait_Bookly {
 		global $wpdb;
 		$table = $wpdb->prefix . 'bookly_staff';
 
-		// phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- table name only.
+		// phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Bookly's own tables, read directly because Bookly has no API for them: the name is the site prefix plus a literal, and every id is bound with %d.
 		return (string) $wpdb->get_var( $wpdb->prepare( "SELECT email FROM {$table} WHERE id = %d", $id ) );
 	}
 }

@@ -99,6 +99,14 @@ class OxyWait_Ajax {
 		return $allowed;
 	}
 
+	/*
+	 * The three handlers below each start with check_nonce(), which verifies the
+	 * nonce with check_ajax_referer() and ends the request when it is wrong. The
+	 * sniff looks for the check inside the handler itself and does not follow
+	 * the call.
+	 */
+	// phpcs:disable WordPress.Security.NonceVerification.Missing -- Verified by check_nonce() on the first line of each handler; see above.
+
 	/**
 	 * The services of one category.
 	 */
@@ -233,4 +241,5 @@ class OxyWait_Ajax {
 			)
 		);
 	}
+	// phpcs:enable WordPress.Security.NonceVerification.Missing
 }

@@ -69,16 +69,34 @@ class OxyWait_Ajax {
 			return true;
 		}
 
-		$key   = 'oxywait_rl_' . md5( wp_salt( 'nonce' ) . $address );
-		$count = (int) get_transient( $key );
+		global $wpdb;
 
-		if ( $count >= $limit ) {
-			return false;
+		$key = 'oxywait_rl_' . md5( wp_salt( 'nonce' ) . $address );
+
+		/*
+		 * Reading the counter and writing it back are two steps, and requests
+		 * that arrive together would all read the same number: thirty at once
+		 * would count as one. A named lock in the database makes them take
+		 * turns. If the lock cannot be had (three seconds, or a database that
+		 * has no such thing) the count goes ahead without it: a ceiling that
+		 * leaks under a burst is still better than a form that refuses.
+		 */
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- A lock, not a read: caching it would defeat it.
+		$locked = '1' === (string) $wpdb->get_var( $wpdb->prepare( 'SELECT GET_LOCK(%s, %d)', $key, 3 ) );
+
+		$count   = (int) get_transient( $key );
+		$allowed = $count < $limit;
+
+		if ( $allowed ) {
+			set_transient( $key, $count + 1, 10 * MINUTE_IN_SECONDS );
 		}
 
-		set_transient( $key, $count + 1, 10 * MINUTE_IN_SECONDS );
+		if ( $locked ) {
+			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Releasing the lock taken above.
+			$wpdb->query( $wpdb->prepare( 'SELECT RELEASE_LOCK(%s)', $key ) );
+		}
 
-		return true;
+		return $allowed;
 	}
 
 	/**
